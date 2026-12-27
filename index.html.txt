@@ -1,0 +1,1008 @@
+index.html<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ጣና ቴክ | Tana Tech - ሁሉም የስልክ አክሰሰሪዎች</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --navy: #0f172a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0ea5e9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Header */
+    header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.12rem;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .cart-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.9rem;
+    }
+
+    .cart-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .cart-count {
+      background: white;
+      color: var(--navy);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: white;
+      padding: 32px 16px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero h2 {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Controls */
+    .controls {
+      max-width: 1150px;
+      margin: 20px auto 10px;
+      padding: 0 16px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      outline: none;
+      background: white;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .cat-btn {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Grid */
+    .grid {
+      max-width: 1150px;
+      margin: 14px auto 50px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    .card-img {
+      height: 165px;
+      background: linear-gradient(180deg, #f8fafc, #e2e8f0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .placeholder-icon {
+      font-size: 3.4rem;
+    }
+
+    .tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--navy);
+      color: white;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .brand-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex: 1;
+    }
+
+    .model-select-wrap {
+      margin-bottom: 12px;
+    }
+
+    .model-select-wrap label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .model-select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .add-btn {
+      background: var(--navy);
+      color: white;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .add-btn:hover {
+      background: var(--primary);
+    }
+
+    /* Cart Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      padding: 14px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      width: 100%;
+      max-width: 490px;
+      border-radius: 18px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.08rem;
+      margin: 14px 0;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+
+    .order-btn {
+      width: 100%;
+      background: #0088cc;
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .order-btn:hover {
+      background: #006da3;
+    }
+
+    .call-link {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 26px 16px;
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-logo">⚡</div>
+        <div class="brand-text">
+          <h1>ጣና ቴክ (Tana Tech)</h1>
+          <span>ሳምሰንግ • አይፎን • ቴክኖ • ሁሉም አክሰሰሪዎች</span>
+        </div>
+      </a>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 ዘንቢል <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>ለሁሉም ስልኮች ጥራት ያላቸው አክሰሰሪዎች!</h2>
+      <p>ለSamsung (ከA07 እስከ A55 እና S-Series)፣ ለiPhone እና ለTecno ከቨሮች፣ ስክሪን ፕሮቴክተሮች፣ ሁሉም ዓይነት ቻርጀሮች እና ኢርፎኖች።</p>
+      <div class="badges">
+        <span class="badge">📱 Samsung A07 – A55</span>
+        <span class="badge">🍏 iPhone ሁሉም ሞዴል</span>
+        <span class="badge">📲 Tecno</span>
+        <span class="badge">🚚 ፈጣን ዲሊቨሪ</span>
+        <span class="badge">💳 ክፍያ ዕቃው ሲደርስ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search & Categories -->
+  <section class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ይፈልጉ (ለምሳሌ: A55, A07, iPhone, Tecno, ቻርጀር, ስክሪን, ኢርፎን...)" oninput="renderProducts()" />
+    <div class="categories">
+      <button class="cat-btn active" onclick="setCategory('all', this)">ሁሉም</button>
+      <button class="cat-btn" onclick="setCategory('covers', this)">📱 ከቨሮች (Covers)</button>
+      <button class="cat-btn" onclick="setCategory('screen', this)">🛡️ ስክሪን ፕሮቴክተር</button>
+      <button class="cat-btn" onclick="setCategory('chargers', this)">⚡ ቻርጀር እና ኬብል</button>
+      <button class="cat-btn" onclick="setCategory('audio', this)">🎧 ኢርፎን እና ስፒከር</button>
+      <button class="cat-btn" onclick="setCategory('other', this)">⌚ ሰዓት፣ ፓወር ባንክ እና ሌሎች</button>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <main class="grid" id="productGrid"></main>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>ጣና ቴክ (Tana Tech)</strong> — የስልክ እና ኤሌክትሮኒክስ አክሰሰሪዎች ኦንላይን ሱቅ</p>
+    <p style="margin-top:6px;">📞 ስልክ: <a href="tel:0900000000">0900-000-000</a> | 📩 ቴሌግራም: <a href="https://t.me/tana_tech_et" target="_blank">@tana_tech_et</a></p>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🛒 የእርስዎ ትዕዛዝ</h3>
+        <button class="close-btn" onclick="closeCart()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItems"></div>
+        <div class="total-row">
+          <span>ጠቅላላ ዋጋ፦</span>
+          <span id="cartTotal">0 ብር</span>
+        </div>
+
+        <div class="form-group">
+          <label>ሙሉ ስምዎ</label>
+          <input type="text" id="custName" placeholder="ለምሳሌ: ዳዊት አበበ" />
+        </div>
+        <div class="form-group">
+          <label>ስልክ ቁጥር</label>
+          <input type="tel" id="custPhone" placeholder="09XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>የመድረሻ አድራሻ</label>
+          <input type="text" id="custAddress" placeholder="ለምሳሌ: መገናኛ / ቦሌ" />
+        </div>
+        <div class="form-group">
+          <label>ተጨማሪ ማስታወሻ (ካለ — ለምሳሌ የስልክ ሞዴል ወይም ከለር)</label>
+          <input type="text" id="custNote" placeholder="ለምሳሌ: ጥቁር ከለር / Samsung A15" />
+        </div>
+
+        <button class="order-btn" onclick="sendTelegramOrder()">📩 በቴሌግራም ይዘዙ (Order Now)</button>
+        <a href="tel:0900000000" class="call-link">📞 ወይም በስልክ ይደውሉ: 0900-000-000</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. የሱቅዎ መረጃ (እዚህ ጋር የራስዎን ቴሌግራም እና ስልክ ይቀይሩ)
+    // =========================================================
+    const TELEGRAM_USERNAME = "tana_tech_et"; // @ ሳያስገቡ የቴሌግራም Usernameዎን ይጻፉ
+    const STORE_PHONE = "0900000000";
+
+    // =========================================================
+    // 2. የስልክ ሞዴሎች ዝርዝር (ለከቨር እና ስክሪን ፕሮቴክተር)
+    // =========================================================
+    const samsungModels = [
+      "Samsung Galaxy A04 / A04s",
+      "Samsung Galaxy A05 / A05s",
+      "Samsung Galaxy A06",
+      "Samsung Galaxy A07",
+      "Samsung Galaxy A13 / A14",
+      "Samsung Galaxy A15 / A16",
+      "Samsung Galaxy A24 / A25",
+      "Samsung Galaxy A34 / A35",
+      "Samsung Galaxy A54",
+      "Samsung Galaxy A55",
+      "Samsung Galaxy S22 / S23 / S24",
+      "ሌላ የሳምሰንግ ሞዴል (ማስታወሻ ላይ ይጻፉ)"
+    ];
+
+    const iphoneModels = [
+      "iPhone X / XS / XR",
+      "iPhone 11 / 11 Pro / Pro Max",
+      "iPhone 12 / 12 Pro / Pro Max",
+      "iPhone 13 / 13 Pro / Pro Max",
+      "iPhone 14 / 14 Pro / Pro Max",
+      "iPhone 15 / 15 Pro / Pro Max",
+      "iPhone 16 / 16 Pro / Pro Max"
+    ];
+
+    const tecnoModels = [
+      "Tecno Spark 10 / 10C / 10 Pro",
+      "Tecno Spark 20 / 20C / 20 Pro",
+      "Tecno Spark 30 / 30C",
+      "Tecno Camon 19 / 20 / 20 Pro",
+      "Tecno Camon 30 / 30 Pro",
+      "Tecno Pop 7 / Pop 8 / Pop 9",
+      "Tecno Pova 5 / Pova 6",
+      "ሌላ የቴክኖ ሞዴል (ማስታወሻ ላይ ይጻፉ)"
+    ];
+
+    // =========================================================
+    // 3. የዕቃዎች ዝርዝር (ዋጋዎችን እና ፎቶዎችን እዚህ ማስተካከል ይችላሉ)
+    // =========================================================
+    const products = [
+      // --- ከቨሮች (Covers) ---
+      {
+        id: 1,
+        name: "Samsung ዘመናዊ ከቨር (Silicone / Shockproof)",
+        category: "covers",
+        brand: "Samsung",
+        price: 450,
+        desc: "ከA04/A07 እስከ A55 እና S-Series ለሁሉም ሳምሰንግ ስልኮች በተለያዩ ከለሮች።",
+        icon: "📱",
+        tag: "A07–A55",
+        image: "",
+        models: samsungModels
+      },
+      {
+        id: 2,
+        name: "Samsung የቆዳ / ካሜራ መከላከያ ከቨር",
+        category: "covers",
+        brand: "Samsung",
+        price: 600,
+        desc: "ካሜራውን ከመቧጨር የሚከላከል ውብ እና ጠንካራ ከቨር።",
+        icon: "🛡️",
+        tag: "ጥራት ያለው",
+        image: "",
+        models: samsungModels
+      },
+      {
+        id: 3,
+        name: "iPhone MagSafe / Silicone ከቨር",
+        category: "covers",
+        brand: "iPhone",
+        price: 550,
+        desc: "ለአይፎን ከX እስከ 16 Pro Max፣ ውስጡ ለስላሳ እና ከውድቀት የሚከላከል።",
+        icon: "🍏",
+        tag: "ተወዳጅ",
+        image: "",
+        models: iphoneModels
+      },
+      {
+        id: 4,
+        name: "Tecno ጠንካራ እና ውብ ከቨር",
+        category: "covers",
+        brand: "Tecno",
+        price: 400,
+        desc: "ለSpark፣ Camon፣ Pop እና Pova ስልኮች ስልኩን ከውድቀት የሚጠብቅ ከቨር።",
+        icon: "📲",
+        tag: "ለቴክኖ",
+        image: "",
+        models: tecnoModels
+      },
+
+      // --- ስክሪን ፕሮቴክተሮች (Screen Protectors) ---
+      {
+        id: 5,
+        name: "Samsung 9D ስክሪን ፕሮቴክተር (Tempered Glass)",
+        category: "screen",
+        brand: "Samsung",
+        price: 250,
+        desc: "ከA07 እስከ A55 ስክሪንዎን ከመሰበር የሚከላከል ጠንካራ መስታወት።",
+        icon: "✨",
+        tag: "A07–A55",
+        image: "",
+        models: samsungModels
+      },
+      {
+        id: 6,
+        name: "iPhone Privacy (Anti-Spy) & HD ስክሪን",
+        category: "screen",
+        brand: "iPhone",
+        price: 350,
+        desc: "ከጎን ያለ ሰው እንዳያይብዎ የሚያደርግ (Privacy) ወይም ንጹህ HD ስክሪን።",
+        icon: "🕶️",
+        tag: "Privacy / HD",
+        image: "",
+        models: iphoneModels
+      },
+      {
+        id: 7,
+        name: "Tecno ሙሉ ስክሪን ፕሮቴክተር (Full Glass)",
+        category: "screen",
+        brand: "Tecno",
+        price: 250,
+        desc: "ለሁሉም የቴክኖ ሞዴሎች (Spark / Camon / Pop) የሚሆን ጠንካራ መከላከያ።",
+        icon: "🛡️",
+        tag: "ለቴክኖ",
+        image: "",
+        models: tecnoModels
+      },
+
+      // --- ቻርጀሮች እና ኬብሎች (Chargers & Cables) ---
+      {
+        id: 8,
+        name: "Samsung 25W / 45W Super Fast Charger",
+        category: "chargers",
+        brand: "Samsung",
+        price: 1100,
+        desc: "ለሳምሰንግ ስልኮች በፍጥነት የሚሞላ (Type-C to Type-C ኬብል ጋር)።",
+        icon: "⚡",
+        tag: "Super Fast",
+        image: ""
+      },
+      {
+        id: 9,
+        name: "iPhone 20W USB-C Fast Charger",
+        category: "chargers",
+        brand: "iPhone",
+        price: 1000,
+        desc: "የአይፎን ባትሪ ጤና (Battery Health) ሳይጎዳ በፍጥነት የሚሞላ ቻርጀር።",
+        icon: "🔌",
+        tag: "20W Fast",
+        image: ""
+      },
+      {
+        id: 10,
+        name: "Tecno / Android 18W–33W ፈጣን ቻርጀር",
+        category: "chargers",
+        brand: "Tecno/Universal",
+        price: 750,
+        desc: "ለቴክኖ፣ ኢንፊኒክስ እና ለሁሉም አንድሮይድ ስልኮች (Type-C እና Micro USB)።",
+        icon: "🔋",
+        tag: "Tested",
+        image: ""
+      },
+      {
+        id: 11,
+        name: "3-in-1 ጠንካራ ኬብል (iPhone + Type-C + Micro)",
+        category: "chargers",
+        brand: "Universal",
+        price: 450,
+        desc: "በአንድ ኬብል ሦስት ዓይነት ስልኮችን በአንድ ጊዜ የሚሞላ ጠንካራ ገመድ።",
+        icon: "🔗",
+        tag: "3-in-1",
+        image: ""
+      },
+      {
+        id: 12,
+        name: "የመኪና ፈጣን ቻርጀር (Car Fast Charger)",
+        category: "chargers",
+        brand: "Universal",
+        price: 650,
+        desc: "መኪና ውስጥ ሁለት ስልክ በአንድ ጊዜ በፍጥነት የሚሞላ።",
+        icon: "🚗",
+        tag: "ለመኪና",
+        image: ""
+      },
+
+      // --- ኢርፎኖች እና ድምፅ (Audio) ---
+      {
+        id: 13,
+        name: "AirPods Pro / Wireless Earbuds",
+        category: "audio",
+        brand: "Universal",
+        price: 1850,
+        desc: "ለአይፎን፣ ሳምሰንግ እና ቴክኖ የሚሆን ጥራት ያለው ብሉቱዝ ኢርፎን።",
+        icon: "🎧",
+        tag: "ተወዳጅ",
+        image: ""
+      },
+      {
+        id: 14,
+        name: "ባለ ገመድ ኢርፎን (3.5mm / Type-C / iPhone)",
+        category: "audio",
+        brand: "Universal",
+        price: 400,
+        desc: "ጥራት ያለው ድምፅ እና ማይክ ያለው ባለገመድ ኢርፎን (ዓይነቱን ይምረጡ)።",
+        icon: "🎵",
+        tag: "Tested",
+        image: "",
+        models: ["3.5mm Jack (ለቴክኖ እና ኖርማል)", "Type-C (ለሳምሰንግ A54/A55)", "Lightning (ለአይፎን)"]
+      },
+      {
+        id: 15,
+        name: "Mini Bluetooth Speaker",
+        category: "audio",
+        brand: "Universal",
+        price: 1400,
+        desc: "ከፍተኛ ድምፅ እና ጥሩ ቤዝ ያለው ለጉዞ እና ለቤት ምቹ ስፒከር።",
+        icon: "🔊",
+        tag: "ጥራት ያለው",
+        image: ""
+      },
+
+      // --- ስማርት ሰዓት፣ ፓወር ባንክ እና ሌሎች (Other) ---
+      {
+        id: 16,
+        name: "10,000mAh / 20,000mAh Fast Power Bank",
+        category: "other",
+        brand: "Universal",
+        price: 2200,
+        desc: "መብራት ሲጠፋ ስልክዎን እስከ 4 ጊዜ የሚሞላ ኦሪጅናል ፓወር ባንክ።",
+        icon: "🪫",
+        tag: "ዋስትና ያለው",
+        image: "",
+        models: ["10,000mAh (2,200 ብር)", "20,000mAh (3,200 ብር)"]
+      },
+      {
+        id: 17,
+        name: "Smart Watch Series 9 / Ultra",
+        category: "other",
+        brand: "Universal",
+        price: 2600,
+        desc: "ስልክ የሚያነሳ፣ ኖቲፊኬሽን የሚያሳይ እና ለአይፎንም አንድሮይድም የሚሆን።",
+        icon: "⌚",
+        tag: "አዲስ",
+        image: ""
+      },
+      {
+        id: 18,
+        name: "Phone Holder / Ring Light & Tripod",
+        category: "other",
+        brand: "Universal",
+        price: 850,
+        desc: "ለቲክቶክ ቪዲዮ እና ለመኪና/ጠረጴዛ ስልክ መያዣ።",
+        icon: "📸",
+        tag: "ለቲክቶክ",
+        image: ""
+      }
+    ];
+
+    let currentCategory = "all";
+    let cart = [];
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("productGrid");
+
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "all" || p.category === currentCategory;
+        const modelsText = p.models ? p.models.join(" ").toLowerCase() : "";
+        const matchSearch =
+          p.name.toLowerCase().includes(search) ||
+          p.desc.toLowerCase().includes(search) ||
+          p.brand.toLowerCase().includes(search) ||
+          modelsText.includes(search);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#64748b; padding:30px;">የፈለጉት ዕቃ አልተገኘም። ሌላ ቃል ሞክረው ይፈልጉ።</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div class="card-img">
+            ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
+            ${p.brand ? `<span class="brand-tag">${p.brand}</span>` : ""}
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><span class="placeholder-icon" style="display:none;">${p.icon}</span>`
+              : `<span class="placeholder-icon">${p.icon}</span>`
+            }
+          </div>
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            ${p.models ? `
+              <div class="model-select-wrap">
+                <label>የስልክዎን ሞዴል / ዓይነት ይምረጡ፦</label>
+                <select class="model-select" id="model-${p.id}">
+                  ${p.models.map(m => `<option value="${m}">${m}</option>`).join("")}
+                </select>
+              </div>
+            ` : ""}
+            <div class="card-footer">
+              <span class="price">${p.price.toLocaleString()} ብር</span>
+              <button class="add-btn" onclick="addToCart(${p.id})">+ ይዘዙ</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      const selectEl = document.getElementById(`model-${id}`);
+      const selectedModel = selectEl ? selectEl.value : "";
+      const displayName = selectedModel ? `${item.name} (${selectedModel})` : item.name;
+      const cartKey = `${id}-${selectedModel}`;
+
+      const existing = cart.find(c => c.cartKey === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          cartKey,
+          name: displayName,
+          price: item.price,
+          qty: 1
+        });
+      }
+      updateCartUI();
+      openCart();
+    }
+
+    function changeQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").innerText = count;
+
+      const itemsDiv = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        itemsDiv.innerHTML = `<p style="text-align:center; color:#64748b; padding:16px 0;">ዘንቢልዎ ባዶ ነው።</p>`;
+        document.getElementById("cartTotal").innerText = "0 ብር";
+        return;
+      }
+
+      let total = 0;
+      itemsDiv.innerHTML = cart.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong style="font-size:0.9rem;">${item.name}</strong><br>
+              <small style="color:#64748b;">${item.price.toLocaleString()} ብር × ${item.qty}</small>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotal").innerText = total.toLocaleString() + " ብር";
+    }
+
+    function openCart() {
+      updateCartUI();
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").classList.remove("open");
+    }
+
+    function sendTelegramOrder() {
+      if (cart.length === 0) {
+        alert("እባክዎ መጀመሪያ ቢያንስ አንድ ዕቃ ይምረጡ!");
+        return;
+      }
+      const name = document.getElementById("custName").value.trim() || "አልተጠቀሰም";
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim() || "አልተጠቀሰም";
+      const note = document.getElementById("custNote").value.trim();
+
+      if (!phone) {
+        alert("እባክዎ ስልክ ቁጥርዎን ያስገቡ!");
+        return;
+      }
+
+      let total = 0;
+      let orderList = cart.map((item, i) => {
+        total += item.price * item.qty;
+        return `${i + 1}. ${item.name} (x${item.qty}) - ${(item.price * item.qty).toLocaleString()} ብር`;
+      }).join("\n");
+
+      const message =
+        `🛒 አዲስ ትዕዛዝ - ጣና ቴክ\n\n` +
+        `${orderList}\n\n` +
+        `💰 ጠቅላላ: ${total.toLocaleString()} ብር\n` +
+        `👤 ስም: ${name}\n` +
+        `📞 ስልክ: ${phone}\n` +
+        `📍 አድራሻ: ${address}` +
+        (note ? `\n📝 ማስታወሻ: ${note}` : "");
+
+      const url = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    // Initialize
+    renderProducts();
+  </script>
+</body>
+</html>
